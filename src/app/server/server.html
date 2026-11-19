@@ -1,11 +1,22 @@
-<p>Server {{serverId }} is {{ getServerStatus() }}</p>
+<h1>Server List</h1>
 
-<button 
-    class="btn btn-primary" 
-    [disabled]="!allowNewServer"
-    (click)="onServerCreation()"
->
-    Add New Server!
+<hr>
+
+<h5>Add a new server:</h5>
+<p>New server name: <input type="text" [(ngModel)]="newServerName"></p>
+
+<button class="btn btn-primary" (click)="onServerCreation()">
+    Add Server
 </button>
 
-<p>{{ serverCreationStatus }}</p>
+<hr>
+
+<ul>
+    @if ( servers.length == 0 ){
+        <li class="fw-bold">No servers exists.</li>
+    } @else {
+        @for (server of servers; track $index) {
+            <li>{{server}}</li>
+        }
+    }
+</ul>

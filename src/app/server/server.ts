@@ -1,30 +1,33 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-server',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './server.html',
   styleUrl: './server.css',
 })
 export class Server {
+  newServerName: string = "";
+  servers: string[] = [];
+
+  onServerCreation(): void {
+    this.servers.push(this.newServerName);
+    this.newServerName = "";
+  }
+}
+
+  /* 
+export class Server {
   serverId: number = 3;
   serverStatus: string = "online";
   serverCreationStatus: string = "No server created";
+  serverName: string = "";
 
   // abilità o disabilità il pulsante per nuovi server
   allowNewServer: boolean = true;
 
   intervalHandler!: ReturnType<typeof setInterval>;
-
-  // Non funzionante al momento perchè non re-renderizza il componente
-  // on change del valore.
-  // Ogni 2 secondi inverte il valore di allowNewServer, abilitando
-  // o disabilitando il bottone in maniera adeguata.
-  /* ngOnInit(): void {
-    this.intervalHandler = setInterval(() => {
-      this.allowNewServer = !this.allowNewServer;
-    }, 2000)
-  } */
 
   onServerCreation(): void {
     this.serverCreationStatus = "Server Created!";
@@ -33,5 +36,16 @@ export class Server {
 
   getServerStatus(): string {
     return this.serverStatus;
-  }
+  } */
+
+  // Non funzionante al momento perchè non re-renderizza il componente
+  // on change del valore.
+  // Ogni 2 secondi inverte il valore di allowNewServer, abilitando
+  // o disabilitando il bottone in maniera adeguata.
+  /* ngOnInit(): void {
+    setInterval(() => {
+      this.allowNewServer = !this.allowNewServer;
+    }, 2000)
+  } 
 }
+*/
