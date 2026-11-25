@@ -1,10 +1,11 @@
 import { NgStyle } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ServerItem } from '../server-item/server-item';
 
 @Component({
   selector: 'app-server',
-  imports: [FormsModule, NgStyle],
+  imports: [FormsModule, ServerItem],
   templateUrl: './server.html',
   styleUrl: './server.css',
 })
@@ -23,9 +24,7 @@ export class Server {
     this.isMonitoringActive[i] = !this.isMonitoringActive[i];
   }
 
-  getMonitorColor(i:number): string {
-    return this.isMonitoringActive[i] ? 'green' : 'red';
-  }
+  
 }
 
 /* 
@@ -60,3 +59,4 @@ export class Server {
   } 
 }
 */
+

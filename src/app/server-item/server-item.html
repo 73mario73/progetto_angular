@@ -1,0 +1,4 @@
+<li [ngStyle]="{ 'background-color': getMonitorColor() }">
+  {{ serverName }}
+  <button class="btn btn-primary" (click)="toggleMonitoring()">Change status</button>
+</li>
