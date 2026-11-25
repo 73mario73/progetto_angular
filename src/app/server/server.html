@@ -18,7 +18,7 @@
         <li class="fw-bold">No servers exists.</li>
     } @else {
         @for (server of servers; track $index) {
-            <li>{{server}}</li>
+            <li [ngStyle]="{'background-color': getMonitorColor($index)}">{{server}} <button class="btn btn-primary" (click)="toggleMonitoring($index)">Change status</button></li>
         }
     }
 </ul>
