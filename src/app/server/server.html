@@ -18,7 +18,7 @@
         <li class="fw-bold">No servers exists.</li>
     } @else {
         @for (server of servers; track $index) {
-            <app-server-item [serverName]=server [index]=$index [isMonitoringActive]=isMonitoringActive[$index] (changedMonitor)="toggleMonitoring($event)"></app-server-item>
+            <app-server-item [server]=server [index]=$index (changedMonitor)="toggleMonitoring($event)"></app-server-item>
         }
     }
 </ul>

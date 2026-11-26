@@ -1,7 +1,7 @@
-import { NgStyle } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ServerItem } from '../server-item/server-item';
+import { ServerObj } from '../models/ServerObj';
 
 @Component({
   selector: 'app-server',
@@ -10,21 +10,19 @@ import { ServerItem } from '../server-item/server-item';
   styleUrl: './server.css',
 })
 export class Server {
+  servers: ServerObj[] = [];
   newServerName: string = '';
-  servers: string[] = [];
-  isMonitoringActive: boolean[] = [];
 
   onServerCreation(): void {
-    this.servers.push(this.newServerName);
-    this.isMonitoringActive.push(false);
+    this.servers.push({id: Math.random(), name: this.newServerName, isActive: false});
     this.newServerName = '';
   }
 
   toggleMonitoring(i: number): void {
-    this.isMonitoringActive[i] = !this.isMonitoringActive[i];
+    console.log(i);
+    this.servers[i].isActive = !this.servers[i].isActive;
+    console.log(this.servers[i].isActive ? `true ${this.servers[i].name}` : `false ${this.servers[i].name}` );
   }
-
-  
 }
 
 /* 
