@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ServerItem } from '../server-item/server-item';
 import { ServerObj } from '../models/ServerObj';
+import { NewServer } from '../new-server/new-server';
 
 @Component({
   selector: 'app-server',
-  imports: [FormsModule, ServerItem],
+  imports: [FormsModule, ServerItem, NewServer],
   templateUrl: './server.html',
   styleUrl: './server.css',
 })
@@ -13,15 +14,12 @@ export class Server {
   servers: ServerObj[] = [];
   newServerName: string = '';
 
-  onServerCreation(): void {
-    this.servers.push({id: Math.random(), name: this.newServerName, isActive: false});
-    this.newServerName = '';
+  onServerCreation(newServer: ServerObj): void {
+    this.servers.push(newServer);
   }
 
   toggleMonitoring(i: number): void {
-    console.log(i);
     this.servers[i].isActive = !this.servers[i].isActive;
-    console.log(this.servers[i].isActive ? `true ${this.servers[i].name}` : `false ${this.servers[i].name}` );
   }
 }
 
