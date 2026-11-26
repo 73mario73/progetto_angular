@@ -18,6 +18,7 @@ export class NewServer {
   onServerCreation(): void {
     if (this.nameOver3() && this.nameAlphaNum()) {
       this.addServer.emit({id: Math.random(), name: this.serverName(), isActive: false})
+      this.serverName.set("");
     }
   }
 }
