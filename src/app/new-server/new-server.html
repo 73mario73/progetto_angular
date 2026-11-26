@@ -2,11 +2,11 @@
 <p>New server name: <input type="text" [(ngModel)]="serverName" /></p>
 
 @if (!nameOver3()) {
-  <p [ngStyle]="{ 'background-color': 'red' }">IL NOME DEVE AVERE PIÙ DI 2 LETTERE</p>
+  <p class="error">IL NOME DEVE AVERE PIÙ DI 2 LETTERE</p>
 }
 
 @if (!nameAlphaNum()) {
-  <p [ngStyle]="{ 'background-color': 'red' }">IL NOME DEVE ESSERE ALFANUMERICO</p>
+  <p class="error">IL NOME DEVE ESSERE ALFANUMERICO</p>
 }
 
 <button class="btn btn-primary" (click)="onServerCreation()">Add Server</button>
