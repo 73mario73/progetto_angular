@@ -9,6 +9,7 @@ import { ServerObj } from '../models/ServerObj';
   styleUrl: './new-server.css',
 })
 export class NewServer {
+  id: number= 0;
   serverName: WritableSignal<string> = signal("");
   nameOver3: Signal<boolean> = computed(() => this.serverName().length >= 3 );
   nameAlphaNum: Signal<boolean> = computed(() => /^[a-zA-Z0-9]+$/.test(this.serverName()) );
@@ -16,8 +17,9 @@ export class NewServer {
 
   onServerCreation(): void {
     if (this.nameOver3() && this.nameAlphaNum()) {
-      this.addServer.emit({id: Math.random(), name: this.serverName(), isActive: false})
+      this.addServer.emit({id: this.id, name: this.serverName(), isActive: false})
       this.serverName.set("");
+      this.id += 1;
     }
   }
 }

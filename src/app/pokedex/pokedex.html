@@ -1,0 +1,13 @@
+<h1>Pokemons</h1>
+
+<hr>
+
+<ol>
+@if (pokemonList().length == 0) {
+    <p>Nessun pokemon nella lista</p>
+} @else {
+    @for (pokemon of pokemonList(); track $index) {
+        <li> {{ pokemon.name }} </li>
+    }
+}
+</ol>
