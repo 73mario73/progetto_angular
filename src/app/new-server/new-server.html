@@ -3,10 +3,14 @@
 
 @if (!nameOver3()) {
   <p class="error">IL NOME DEVE AVERE PIÙ DI 2 LETTERE</p>
+} @else {
+  <p class="ok">IL NOME PRESENTA PIÙ DI 2 LETTERE</p>
 }
 
 @if (!nameAlphaNum()) {
   <p class="error">IL NOME DEVE ESSERE ALFANUMERICO</p>
+} @else {
+  <p class="ok">IL NOME PRESENTA SOLO CARATTERI ALFANUMERICI</p>
 }
 
 <button class="btn btn-primary" (click)="onServerCreation()">Add Server</button>

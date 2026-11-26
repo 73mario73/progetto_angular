@@ -1,11 +1,10 @@
 import { Component, computed, EventEmitter, Output, Signal, signal, WritableSignal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ServerObj } from '../models/ServerObj';
-import { NgStyle } from '@angular/common';
 
 @Component({
   selector: 'app-new-server',
-  imports: [FormsModule, NgStyle],
+  imports: [FormsModule],
   templateUrl: './new-server.html',
   styleUrl: './new-server.css',
 })
